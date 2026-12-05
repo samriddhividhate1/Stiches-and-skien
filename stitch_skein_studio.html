@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stitch &amp; Skein Atelier — Coquette Crochet Business Manager</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Playfair Display for romantic coquette headings + Quicksand for soft rounded body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+            serif: ['Playfair Display', 'Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDFB',
+              100: '#FFF7F5',
+              200: '#FDECEF',
+              300: '#F7D6DF',
+            },
+            terracotta: {
+              50: '#FFF0F5',
+              100: '#FCE0EA',
+              500: '#E57A9B',
+              600: '#D15B80',
+              700: '#AD3E62',
+            },
+            sage: {
+              50: '#FAF4F7',
+              100: '#F3E5EC',
+              500: '#B87A96',
+              600: '#9E5E7C',
+              700: '#7D445E',
+            },
+            espresso: {
+              700: '#7C5A67',
+              800: '#5D3D4A',
+              900: '#422732',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Coquette Lace, Pearl & Satin Ribbon Aesthetics */
+    body {
+      background-color: #FFFDFB;
+      background-image: radial-gradient(#F8D7E3 0.75px, transparent 0.75px), radial-gradient(#F8D7E3 0.75px, #FFFDFB 0.75px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .stitch-border {
+      border: 2px dashed #F2B8CB;
+    }
+
+    .lace-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 100%);
+      border: 1.5px solid #F9D8E4;
+      box-shadow: 0 6px 24px -4px rgba(229, 122, 155, 0.12), inset 0 0 0 3px #FFF5F8;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .lace-card:hover {
+      box-shadow: 0 10px 28px -4px rgba(229, 122, 155, 0.2), inset 0 0 0 3px #FFF0F5;
+    }
+
+    .stitch-card {
+      background: #FFFFFF;
+      border: 1.5px solid #F9D8E4;
+      box-shadow: 0 5px 20px -3px rgba(209, 91, 128, 0.09);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stitch-card:hover {
+      box-shadow: 0 8px 25px -4px rgba(209, 91, 128, 0.16);
+    }
+
+    .ribbon-pill {
+      background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+      border: 1px solid #F48FB1;
+    }
+
+    /* Custom range slider for Pricing Calculator */
+    input[type="range"] {
+      accent-color: #E57A9B;
+    }
+
+    /* Hide scrollbars cleanly on horizontal mobile nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gentle float animation for coquette bow badge */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .bow-float {
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="text-espresso-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Header / Coquette Brand Banner -->
+  <header class="bg-white/95 backdrop-blur-md border-b-2 border-cream-300 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-terracotta-500 to-terracotta-600 text-white flex items-center justify-center shadow-md border-2 border-cream-200 bow-float">
+          <!-- Dainty Coquette Ribbon Bow SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12c-2.5-3-6.5-5-8.5-3.5s-1 5.5 2 6.5c2.2.7 4.8-.8 6.5-3z"/>
+            <path d="M12 12c2.5-3 6.5-5 8.5-3.5s1 5.5-2 6.5c-2.2.7-4.8-.8-6.5-3z"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            <path d="M10.5 13.5L7.5 20"/>
+            <path d="M13.5 13.5L16.5 20"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-serif italic text-xl sm:text-2xl font-bold text-espresso-900 tracking-tight leading-none">
+              Stitch &amp; Skein Atelier
+            </h1>
+            <span class="hidden sm:inline-block text-terracotta-500 text-sm">🎀</span>
+          </div>
+          <p class="text-xs text-espresso-700 font-medium mt-0.5">Coquette Crochet &amp; Ribbon Craft Studio</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="toggleChatDrawer()" class="inline-flex items-center gap-1.5 bg-cream-200 hover:bg-cream-300/80 text-espresso-900 border border-terracotta-500/30 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-full shadow-2xs transition cursor-pointer">
+          <i data-lucide="sparkles" class="w-4 h-4 text-terracotta-600"></i>
+          <span class="hidden md:inline">Ask Ribbon AI</span>
+          <span class="md:hidden">AI Chat</span>
+        </button>
+        <button onclick="openOrderModal()" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>New Order</span>
+        </button>
+        <button onclick="resetDemoData()" title="Reset studio sample data" class="p-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-700 border border-cream-300 transition cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-cream-100/90 backdrop-blur-sm border-b border-cream-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2" id="nav-tabs">
+        <button data-tab="dashboard" class="nav-btn active flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          Atelier Home
+        </button>
+        <button data-tab="orders" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          Custom Orders
+          <span id="nav-order-badge" class="ml-0.5 px-2 py-0.5 text-xs rounded-full bg-white text-terracotta-700 border border-cream-300">0</span>
+        </button>
+        <button data-tab="inventory" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="package" class="w-4 h-4"></i>
+          Yarn &amp; Ribbons
+          <span id="nav-stock-badge" class="hidden ml-0.5 px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800">!</span>
+        </button>
+        <button data-tab="pricing" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+          Price Calculator
+        </button>
+        <button data-tab="patterns" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          Patterns &amp; Counter
+        </button>
+        <button data-tab="moodboard" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+          AI Lookbook Studio
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="tab-view space-y-6">
+      <!-- Coquette Welcome Banner -->
+      <div class="lace-card stitch-border rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full ribbon-pill text-espresso-900 text-xs font-bold tracking-wide uppercase mb-2.5">
+            🎀 Atelier Overview
+          </span>
+          <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-espresso-900">
+            Welcome back to your lace &amp; yarn dressing table!
+          </h2>
+          <p class="text-espresso-700 text-sm sm:text-base mt-1.5 max-w-2xl font-medium">
+            Manage custom bow-adorned commissions, check your pastel skein stash, generate AI lookbook photos, or chat with Ribbon AI for instant captions and pattern help.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0 relative z-10">
+          <button onclick="switchTab('moodboard')" class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+            <i data-lucide="image-plus" class="w-4 h-4"></i>
+            AI Lookbook Studio
+          </button>
+          <button onclick="switchTab('patterns')" class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white hover:bg-cream-200/70 text-espresso-900 border border-cream-300 text-sm font-bold transition cursor-pointer">
+            <i data-lucide="hash" class="w-4 h-4 text-terracotta-500"></i>
+            Row Counter
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="lace-card rounded-3xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-espresso-700">Active Orders</span>
+            <div class="w-9 h-9 rounded-full bg-terracotta-50 text-terracotta-500 flex items-center justify-center border border-cream-300">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p id="stat-active-orders" class="font-serif text-3xl font-bold text-espresso-900 mt-3">0</p>
+          <p id="stat-active-sub" class="text-xs text-espresso-700 font-medium mt-1">Pending &amp; In Progress</p>
+        </div>
+
+        <div class="lace-card rounded-3xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-espresso-700">Atelier Revenue</span>
+            <div class="w-9 h-9 rounded-full bg-sage-50 text-sage-600 flex items-center justify-center border border-cream-300">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p id="stat-revenue" class="font-serif text-3xl font-bold text-espresso-900 mt-3">$0.00</p>
+          <p id="stat-revenue-sub" class="text-xs text-sage-700 font-medium mt-1">From all recorded commissions</p>
+        </div>
+
+        <div class="lace-card rounded-3xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-espresso-700">Yarn Skeins Stashed</span>
+            <div class="w-9 h-9 rounded-full bg-cream-200 text-terracotta-600 flex items-center justify-center border border-cream-300">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p id="stat-total-skeins" class="font-serif text-3xl font-bold text-espresso-900 mt-3">0</p>
+          <p id="stat-low-stock-sub" class="text-xs text-espresso-700 font-medium mt-1">0 items running low</p>
+        </div>
+
+        <div class="lace-card rounded-3xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-espresso-700">Ready / Shipped</span>
+            <div class="w-9 h-9 rounded-full bg-terracotta-100 text-terracotta-700 flex items-center justify-center border border-cream-300">
+              <i data-lucide="gift" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p id="stat-completed-orders" class="font-serif text-3xl font-bold text-espresso-900 mt-3">0</p>
+          <p class="text-xs text-espresso-700 font-medium mt-1">Wrapped &amp; fulfilled</p>
+        </div>
+      </div>
+
+      <!-- Featured AI Coquette Lookbook Preview Strip on Dashboard -->
+      <div class="lace-card rounded-3xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-serif italic text-xl font-bold text-espresso-900 flex items-center gap-2">
+              <span>✨ Coquette Crochet Lookbook</span>
+            </h3>
+            <p class="text-xs text-espresso-700 font-medium">AI-generated product inspiration &amp; sample pieces for your shop</p>
+          </div>
+          <button onclick="switchTab('moodboard')" class="text-xs font-bold text-terracotta-600 hover:text-terracotta-700 flex items-center gap-1 cursor-pointer">
+            Open AI Photo Studio <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="dashboard-gallery-strip" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Populated via JS with AI generated images -->
+        </div>
+      </div>
+
+      <!-- Two-Column Dashboard Details: Upcoming Due Orders & Low Stock Alerts -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Upcoming Orders (2/3 width) -->
+        <div class="lg:col-span-2 lace-card rounded-3xl p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-serif italic text-lg font-bold text-espresso-900">Upcoming Commission Deadlines</h3>
+              <p class="text-xs text-espresso-700 font-medium">Prioritized by nearest due date</p>
+            </div>
+            <button onclick="switchTab('orders')" class="text-xs font-bold text-terracotta-600 hover:text-terracotta-700 flex items-center gap-1 cursor-pointer">
+              View All <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="dashboard-upcoming-list" class="space-y-3 flex-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Low Stock Yarn & Supply Alerts (1/3 width) -->
+        <div class="lace-card rounded-3xl p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-serif italic text-lg font-bold text-espresso-900">Low-Stock Stash Alerts</h3>
+              <p class="text-xs text-espresso-700 font-medium">Skeins or ribbons at &le; 2 units</p>
+            </div>
+            <button onclick="switchTab('inventory')" class="text-xs font-bold text-sage-600 hover:text-sage-700 flex items-center gap-1 cursor-pointer">
+              Stash <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="dashboard-lowstock-list" class="space-y-3 flex-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CUSTOM ORDERS TRACKER ==================== -->
+    <section id="view-orders" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-espresso-900">Custom Order Tracker 🎀</h2>
+          <p class="text-sm text-espresso-700 font-medium">Manage commissions, pastel colorways, deadlines, and ribbon gift packaging.</p>
+        </div>
+        <button onclick="openOrderModal()" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white text-sm font-bold px-5 py-3 rounded-full shadow-sm transition cursor-pointer">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          Add Custom Order
+        </button>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="lace-card p-4 rounded-3xl flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div class="flex flex-wrap gap-1.5" id="order-status-filters">
+          <button data-status="All" class="order-filter-btn active px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">All</button>
+          <button data-status="Pending" class="order-filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">Pending</button>
+          <button data-status="In Progress" class="order-filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">In Progress</button>
+          <button data-status="Ready" class="order-filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">Ready</button>
+          <button data-status="Shipped" class="order-filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">Shipped</button>
+        </div>
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-espresso-700 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="order-search-input" type="text" placeholder="Search customer, item, or yarn..." oninput="renderOrders()" class="w-full pl-10 pr-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+        </div>
+      </div>
+
+      <!-- Orders Grid -->
+      <div id="orders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. YARN & SUPPLY INVENTORY ==================== -->
+    <section id="view-inventory" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-espresso-900">Yarn, Ribbon &amp; Notion Stash 🧶</h2>
+          <p class="text-sm text-espresso-700 font-medium">Track yarn skeins by weight and colorway, plus satin ribbons, pearl buttons, and ergonomic hooks.</p>
+        </div>
+        <button onclick="openInventoryModal()" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sage-500 to-sage-600 hover:from-sage-600 hover:to-sage-700 text-white text-sm font-bold px-5 py-3 rounded-full shadow-sm transition cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          Add Yarn / Ribbon
+        </button>
+      </div>
+
+      <!-- Inventory Type Filter -->
+      <div class="lace-card p-4 rounded-3xl flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex flex-wrap gap-1.5" id="inventory-type-filters">
+          <button data-type="All" class="inv-filter-btn active px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">All Stash</button>
+          <button data-type="Yarn" class="inv-filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">Yarn Skeins</button>
+          <button data-type="Hook" class="inv-filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">Crochet Hooks</button>
+          <button data-type="Notion" class="inv-filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">Ribbons &amp; Notions</button>
+          <button data-type="LowStock" class="inv-filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">Low Stock (&le;2)</button>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-espresso-700 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="inv-search-input" type="text" placeholder="Filter brand, color, weight..." oninput="renderInventory()" class="w-full pl-10 pr-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-sage-500" />
+        </div>
+      </div>
+
+      <!-- Inventory Cards Grid -->
+      <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. PRICING CALCULATOR ==================== -->
+    <section id="view-pricing" class="tab-view hidden space-y-6">
+      <div>
+        <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-espresso-900">Fair Handmade Pricing Calculator ✨</h2>
+        <p class="text-sm text-espresso-700 font-medium">Value every single stitch and satin bow. Calculate sustainable boutique pricing effortlessly.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Calculator Inputs (7 cols) -->
+        <div class="lg:col-span-7 lace-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Project / Piece Name (Optional)</label>
+            <input id="calc-project-name" type="text" placeholder="e.g., Strawberry Milk Ribbon Cardigan" oninput="calculatePrice()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Yarn Cost ($)</label>
+              <input id="calc-yarn-cost" type="number" min="0" step="0.5" value="22.00" oninput="calculatePrice()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm font-semibold focus:outline-none focus:border-terracotta-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Ribbons / Pearls / Packaging ($)</label>
+              <input id="calc-notions-cost" type="number" min="0" step="0.5" value="6.50" oninput="calculatePrice()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm font-semibold focus:outline-none focus:border-terracotta-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Hours Worked</label>
+              <input id="calc-hours" type="number" min="0" step="0.25" value="6.5" oninput="calculatePrice()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm font-semibold focus:outline-none focus:border-terracotta-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Your Hourly Wage ($/hr)</label>
+              <input id="calc-hourly-rate" type="number" min="0" step="1" value="18.00" oninput="calculatePrice()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm font-semibold focus:outline-none focus:border-terracotta-500" />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-espresso-700">Atelier Profit / Overhead Margin</label>
+              <span id="calc-margin-display" class="text-sm font-bold text-terracotta-700 bg-terracotta-100 px-3 py-0.5 rounded-full">25%</span>
+            </div>
+            <input id="calc-margin" type="range" min="0" max="100" step="5" value="25" oninput="calculatePrice()" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-espresso-700 font-medium mt-1">
+              <span>0% (At Cost)</span>
+              <span>25% (Healthy Atelier)</span>
+              <span>50%+ (Boutique / Wholesale)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Breakdown Summary Card (5 cols) -->
+        <div class="lg:col-span-5 bg-cream-200/70 stitch-border rounded-3xl p-6 sm:p-8 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">Recommended Boutique Price</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="res-final-price" class="font-serif text-4xl sm:text-5xl font-bold text-espresso-900">$181.88</span>
+            </div>
+            <p class="text-xs text-espresso-700 font-medium mt-1">Rounded price tag: <strong id="res-rounded-price" class="text-espresso-900">$182.00</strong></p>
+          </div>
+
+          <div class="bg-white/90 rounded-2xl p-4 space-y-2.5 border border-cream-300 text-sm">
+            <div class="flex justify-between">
+              <span class="text-espresso-700">Total Materials &amp; Ribbons</span>
+              <span id="res-materials" class="font-bold text-espresso-900">$28.50</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-espresso-700">Artisan Labor</span>
+              <span id="res-labor" class="font-bold text-espresso-900">$117.00</span>
+            </div>
+            <div class="flex justify-between border-t border-cream-300 pt-2">
+              <span class="text-espresso-700">Base Break-Even Cost</span>
+              <span id="res-subtotal" class="font-bold text-espresso-900">$145.50</span>
+            </div>
+            <div class="flex justify-between text-sage-700">
+              <span>Atelier Profit Margin</span>
+              <span id="res-profit" class="font-bold">+$36.38</span>
+            </div>
+          </div>
+
+          <!-- Visual Cost Composition Bar -->
+          <div>
+            <div class="h-3 w-full rounded-full overflow-hidden flex bg-white border border-cream-300">
+              <div id="bar-materials" class="bg-espresso-800 transition-all duration-300" style="width: 15%"></div>
+              <div id="bar-labor" class="bg-terracotta-500 transition-all duration-300" style="width: 65%"></div>
+              <div id="bar-profit" class="bg-sage-500 transition-all duration-300" style="width: 20%"></div>
+            </div>
+            <div class="flex flex-wrap gap-3 text-[11px] text-espresso-700 font-semibold mt-2">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-espresso-800 inline-block"></span> Materials</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 inline-block"></span> Labor</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sage-500 inline-block"></span> Atelier Profit</span>
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+            <button onclick="copyQuoteToClipboard()" class="flex-1 inline-flex items-center justify-center gap-2 bg-espresso-900 hover:bg-espresso-800 text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-full transition cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              Copy Quote
+            </button>
+            <button onclick="createOrderFromQuote()" class="flex-1 inline-flex items-center justify-center gap-2 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-full transition cursor-pointer">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              Turn into Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PATTERNS & ROW COUNTER ==================== -->
+    <section id="view-patterns" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-espresso-900">Pattern Notes &amp; Row Counter 🪡</h2>
+          <p class="text-sm text-espresso-700 font-medium">Track live row progress, hook sizes, lace edging notes, and stitch abbreviations.</p>
+        </div>
+        <button onclick="createNewPatternNote()" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white text-sm font-bold px-5 py-3 rounded-full shadow-sm transition cursor-pointer">
+          <i data-lucide="file-plus" class="w-4 h-4"></i>
+          New Pattern Sheet
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Saved Pattern List (4 cols) -->
+        <div class="lg:col-span-4 space-y-3" id="pattern-list-container">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Active Pattern Editor & Interactive Row Counter (8 cols) -->
+        <div class="lg:col-span-8 lace-card rounded-3xl p-6 sm:p-8 space-y-6" id="pattern-workspace">
+          <!-- Interactive Row Counter Widget -->
+          <div class="bg-cream-200/60 stitch-border rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">Interactive Row / Round Counter</span>
+              <div class="flex items-baseline justify-center sm:justify-start gap-2 mt-1">
+                <span id="counter-current" class="font-serif text-5xl font-bold text-espresso-900">0</span>
+                <span class="text-sm text-espresso-700 font-medium">/ <span id="counter-target-display">0</span> target rows</span>
+              </div>
+              <!-- Progress bar -->
+              <div class="w-48 sm:w-56 h-2.5 bg-white border border-cream-300 rounded-full overflow-hidden mt-2.5 mx-auto sm:mx-0">
+                <div id="counter-progress-bar" class="h-full bg-gradient-to-r from-terracotta-500 to-sage-500 transition-all duration-200" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button onclick="adjustRowCount(-1)" aria-label="Decrease row" class="w-14 h-14 rounded-full bg-white hover:bg-cream-200 border border-cream-300 text-espresso-900 flex items-center justify-center shadow-xs active:scale-95 transition cursor-pointer">
+                <i data-lucide="minus" class="w-6 h-6"></i>
+              </button>
+              <button onclick="adjustRowCount(1)" aria-label="Increase row" class="w-20 h-16 rounded-full bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white flex items-center justify-center shadow-md active:scale-95 transition cursor-pointer">
+                <i data-lucide="plus" class="w-8 h-8"></i>
+              </button>
+              <button onclick="resetRowCount()" title="Reset counter to 0" class="w-12 h-14 rounded-full bg-white hover:bg-cream-200 border border-cream-300 text-espresso-700 flex items-center justify-center transition cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pattern Metadata & Notes Form -->
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Pattern / Project Title</label>
+                <input id="pat-title" type="text" oninput="saveActivePatternEdits()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm font-bold focus:outline-none focus:border-terracotta-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Target Rows</label>
+                <input id="pat-target-rows" type="number" min="0" oninput="saveActivePatternEdits()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm font-semibold focus:outline-none focus:border-terracotta-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Hook Size &amp; Yarn Weight</label>
+                <input id="pat-hook" type="text" placeholder="e.g., 4.0mm Clover Amour • Worsted (4)" oninput="saveActivePatternEdits()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Gauge / Starting Stitch Count</label>
+                <input id="pat-gauge" type="text" placeholder="e.g., Magic Ring 6 sc • Scallop lace border" oninput="saveActivePatternEdits()" class="w-full px-4 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700">Row-by-Row Pattern &amp; Stitch Notes</label>
+                <div class="flex flex-wrap gap-1">
+                  <button type="button" onclick="insertStitchSnippet('MR 6 sc (6)')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-900 cursor-pointer">+ MR</button>
+                  <button type="button" onclick="insertStitchSnippet('[sc, inc] x6 (18)')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-900 cursor-pointer">+ Inc</button>
+                  <button type="button" onclick="insertStitchSnippet('[5 dc in next st, sl st] scallop')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-900 cursor-pointer">+ Lace Shell</button>
+                  <button type="button" onclick="insertStitchSnippet('FO & weave in ends')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-900 cursor-pointer">+ FO</button>
+                </div>
+              </div>
+              <textarea id="pat-notes" rows="7" oninput="saveActivePatternEdits()" placeholder="Write your round/row instructions, lace shell counts, and satin ribbon placement here..." class="w-full p-4 rounded-2xl bg-cream-50 border border-cream-300 text-sm leading-relaxed font-mono focus:outline-none focus:border-terracotta-500"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-cream-300">
+              <span class="text-xs text-sage-700 font-bold flex items-center gap-1.5">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i> Auto-saved to atelier storage
+              </span>
+              <button onclick="deleteActivePattern()" class="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete Pattern
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. AI COQUETTE LOOKBOOK & PRODUCT STUDIO ==================== -->
+    <section id="view-moodboard" class="tab-view hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full ribbon-pill text-espresso-900 text-xs font-bold uppercase tracking-wide mb-1.5">
+            📸 Powered by Gemini Image Studio
+          </span>
+          <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-espresso-900">AI Coquette Lookbook &amp; Product Studio</h2>
+          <p class="text-sm text-espresso-700 font-medium">Generate dreamy product photos &amp; design mockups for your custom crochet pieces in seconds.</p>
+        </div>
+      </div>
+
+      <!-- AI Image Generator Box -->
+      <div class="lace-card stitch-border rounded-3xl p-6 sm:p-7 space-y-4">
+        <div class="flex flex-col lg:flex-row gap-3">
+          <div class="flex-1">
+            <label for="ai-image-prompt" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">
+              Describe Your Crochet Creation
+            </label>
+            <input
+              id="ai-image-prompt"
+              type="text"
+              placeholder="e.g., Pastel pink crochet bow balaclava with white lace trim and pearl beads on a vintage vanity..."
+              class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500"
+            />
+          </div>
+          <div class="flex items-end">
+            <button
+              id="generate-ai-img-btn"
+              onclick="generateCustomCoquetteImage()"
+              class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white text-sm font-bold px-6 py-3 rounded-2xl shadow-md transition cursor-pointer disabled:opacity-60"
+            >
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              <span>Generate AI Photo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Coquette Prompt Chips -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-bold text-espresso-700">Quick Ideas:</span>
+          <button type="button" onclick="usePresetImagePrompt('Cream crochet tote bag woven with blush pink satin ribbons and bows, flatlay on lace tablecloth, soft pastel aesthetic lighting')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-900 border border-cream-300 transition cursor-pointer">
+            🎀 Satin Ribbon Tote
+          </button>
+          <button type="button" onclick="usePresetImagePrompt('Coquette strawberry milk crochet cardigan with pearl buttons and ruffled lace cuffs on a wooden hanger, dreamy sunlit studio photography')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-900 border border-cream-300 transition cursor-pointer">
+            🍓 Strawberry Lace Cardigan
+          </button>
+          <button type="button" onclick="usePresetImagePrompt('Adorable pastel plush crochet bunny amigurumi wearing a silk pink bow tie, surrounded by yarn skeins and pearls, soft editorial photo')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-900 border border-cream-300 transition cursor-pointer">
+            🐰 Coquette Plush Bunny
+          </button>
+          <button type="button" onclick="usePresetImagePrompt('Delicate crochet book sleeve with scalloped lace edging, embroidered rosebuds, and pink ribbon tie, aesthetic flatlay photography')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-900 border border-cream-300 transition cursor-pointer">
+            📖 Lace Book Sleeve
+          </button>
+        </div>
+
+        <!-- Loading Indicator for Image Generation -->
+        <div id="ai-image-loading" class="hidden p-6 rounded-2xl bg-cream-100 border border-cream-300 flex flex-col items-center justify-center text-center gap-2">
+          <div class="w-9 h-9 border-4 border-terracotta-500 border-t-transparent rounded-full animate-spin"></div>
+          <p class="font-serif italic text-base font-bold text-espresso-900">Weaving pixels &amp; satin ribbons...</p>
+          <p class="text-xs text-espresso-700">Generating your high-resolution coquette crochet studio photo</p>
+        </div>
+      </div>
+
+      <!-- Lookbook Gallery Grid -->
+      <div id="lookbook-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FLOATING COQUETTE AI CHATBOT DRAWER & BUTTON ==================== -->
+  <!-- Floating Trigger Button -->
+  <button
+    onclick="toggleChatDrawer()"
+    aria-label="Open Ribbon AI Crochet Assistant"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white font-bold px-5 py-3.5 rounded-full shadow-xl border-2 border-white transition transform hover:scale-105 cursor-pointer"
+  >
+    <span class="text-base">🎀</span>
+    <span class="text-sm">Ribbon AI Assistant</span>
+  </button>
+
+  <!-- Slide-Over Chat Drawer -->
+  <div id="ai-chat-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] bg-white border-l-2 border-cream-300 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Chat Header -->
+    <div class="bg-gradient-to-r from-cream-200 to-cream-100 px-5 py-4 border-b border-cream-300 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-terracotta-500 text-white flex items-center justify-center shadow-xs border-2 border-white">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-serif italic text-lg font-bold text-espresso-900 leading-tight">Ribbon AI Atelier Helper</h3>
+          <p class="text-[11px] text-espresso-700 font-semibold">Crochet Business, Captions &amp; Pattern Expert</p>
+        </div>
+      </div>
+      <button onclick="toggleChatDrawer()" class="p-2 rounded-full hover:bg-white/80 text-espresso-700 transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Quick Prompt Suggestions -->
+    <div class="px-4 py-2.5 bg-cream-50 border-b border-cream-200 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="sendQuickChat('Write an aesthetic coquette Instagram caption for my handmade ribbon crochet tote bag!')" class="text-[11px] font-bold px-3 py-1 rounded-full bg-white hover:bg-cream-200 text-espresso-900 border border-cream-300 whitespace-nowrap cursor-pointer">
+        ✨ IG Caption
+      </button>
+      <button onclick="sendQuickChat('Convert UK crochet terms (dc, htr, tr) to US terms for me simply.')" class="text-[11px] font-bold px-3 py-1 rounded-full bg-white hover:bg-cream-200 text-espresso-900 border border-cream-300 whitespace-nowrap cursor-pointer">
+        🧶 US/UK Terms
+      </button>
+      <button onclick="sendQuickChat('Give me 3 cute coquette crochet product ideas that sell well at craft markets.')" class="text-[11px] font-bold px-3 py-1 rounded-full bg-white hover:bg-cream-200 text-espresso-900 border border-cream-300 whitespace-nowrap cursor-pointer">
+        🛍️ Market Ideas
+      </button>
+      <button onclick="sendQuickChat('How should I package a custom crochet cardigan so the unboxing feels dreamy and coquette?')" class="text-[11px] font-bold px-3 py-1 rounded-full bg-white hover:bg-cream-200 text-espresso-900 border border-cream-300 whitespace-nowrap cursor-pointer">
+        🎁 Packaging Tips
+      </button>
+    </div>
+
+    <!-- Chat Messages Area -->
+    <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-cream-50/50">
+      <!-- Initial Greeting Message -->
+      <div class="flex items-start gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-terracotta-100 text-terracotta-700 flex items-center justify-center shrink-0 text-sm font-bold border border-cream-300">
+          🎀
+        </div>
+        <div class="bg-white border border-cream-300 rounded-2xl rounded-tl-xs px-4 py-3 text-sm text-espresso-900 shadow-2xs leading-relaxed">
+          Bonjour, maker! I’m <strong>Ribbon</strong>, your personal crochet studio assistant. Ask me for:
+          <ul class="list-disc pl-4 mt-1.5 space-y-0.5 text-xs text-espresso-700 font-medium">
+            <li>Coquette Instagram &amp; TikTok product captions</li>
+            <li>Custom yarn &amp; pricing advice for your orders</li>
+            <li>Stitch math, gauge adjustments &amp; pattern troubleshooting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input Bar -->
+    <form onsubmit="handleChatSubmit(event)" class="p-3.5 bg-white border-t border-cream-300 flex items-center gap-2">
+      <input
+        id="chat-input-field"
+        type="text"
+        placeholder="Ask Ribbon about patterns, captions, pricing..."
+        class="flex-1 px-4 py-2.5 rounded-full bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500"
+      />
+      <button
+        id="chat-send-btn"
+        type="submit"
+        class="w-10 h-10 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white flex items-center justify-center shadow-xs transition shrink-0 cursor-pointer disabled:opacity-50"
+      >
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT ORDER ==================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-900/40 backdrop-blur-xs p-4">
+    <div class="lace-card rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="order-modal-title" class="font-serif italic text-xl font-bold text-espresso-900">New Custom Order 🎀</h3>
+        <button onclick="closeOrderModal()" class="p-2 rounded-full hover:bg-cream-100 text-espresso-700 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+        <input type="hidden" id="order-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Customer Name *</label>
+            <input id="order-customer" type="text" required placeholder="e.g., Camille Laurent" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Due Date *</label>
+            <input id="order-due" type="date" required class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Item / Pattern Name *</label>
+          <input id="order-item" type="text" required placeholder="e.g., Coquette Satin Bow Tote Bag" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Yarn &amp; Ribbon Colorway *</label>
+          <input id="order-yarn" type="text" required placeholder="e.g., Milk Cotton (Cream &amp; Blush Satin Bow)" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Price ($) *</label>
+            <input id="order-price" type="number" min="0" step="0.01" required placeholder="68.00" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Status</label>
+            <select id="order-status" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Ready">Ready</option>
+              <option value="Shipped">Shipped</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Custom Notes (Sizing, Pearl Charm, Gift Note)</label>
+          <textarea id="order-notes" rows="2" placeholder="Optional details..." class="w-full px-3.5 py-2 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-terracotta-500"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-3">
+          <button type="button" onclick="closeOrderModal()" class="px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-800 text-sm font-bold transition cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">Save Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT INVENTORY ==================== -->
+  <div id="inventory-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-900/40 backdrop-blur-xs p-4">
+    <div class="lace-card rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="inv-modal-title" class="font-serif italic text-xl font-bold text-espresso-900">Add to Yarn &amp; Ribbon Stash</h3>
+        <button onclick="closeInventoryModal()" class="p-2 rounded-full hover:bg-cream-100 text-espresso-700 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="inventory-form" onsubmit="handleInventorySubmit(event)" class="space-y-4">
+        <input type="hidden" id="inv-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Category *</label>
+            <select id="inv-category" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-sage-500">
+              <option value="Yarn">Yarn Skein</option>
+              <option value="Hook">Crochet Hook</option>
+              <option value="Notion">Ribbon / Pearl / Notion</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Brand *</label>
+            <input id="inv-brand" type="text" required placeholder="e.g., Paintbox / Clover" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-sage-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Colorway / Item Name *</label>
+            <input id="inv-color" type="text" required placeholder="e.g., Ballet Slipper Pink" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-sage-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Weight / Size *</label>
+            <input id="inv-weight" type="text" required placeholder="e.g., Worsted (4) or 15mm Satin" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-sage-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Quantity Remaining *</label>
+            <input id="inv-qty" type="number" min="0" step="0.5" required value="3" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-sage-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1">Swatch Color Tag</label>
+            <div class="flex items-center gap-2">
+              <input id="inv-swatch" type="color" value="#F48FB1" class="w-11 h-10 rounded-xl border border-cream-300 cursor-pointer bg-transparent" />
+              <span class="text-xs text-espresso-700 font-medium">Visual color tag</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-3">
+          <button type="button" onclick="closeInventoryModal()" class="px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-800 text-sm font-bold transition cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">Save Supply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'stitch_and_skein_coquette_v2';
+
+    // Default coquette seed data + AI lookbook prompts that auto-populate with Gemini-generated images
+    const DEFAULT_DATA = {
+      orders: [
+        {
+          id: 'ord-101',
+          customer: 'Camille Laurent',
+          item: 'Satin Ribbon Lace Tote Bag',
+          yarn: 'Paintbox Cotton Aran (Vanilla Cream & Blush Satin)',
+          dueDate: getRelativeDate(4),
+          price: 88.00,
+          status: 'In Progress',
+          notes: 'Double satin bows on straps + pearl snap closure.'
+        },
+        {
+          id: 'ord-102',
+          customer: 'Juliette Moreau',
+          item: 'Strawberry Milk Bow Cardigan',
+          yarn: 'Bernat Softee Baby (Pastel Pink & Whipped Cream)',
+          dueDate: getRelativeDate(2),
+          price: 155.00,
+          status: 'Ready',
+          notes: 'Wrap in pink tissue paper with wax seal.'
+        },
+        {
+          id: 'ord-103',
+          customer: 'Hana Takahashi',
+          item: 'Lace Trim Book Sleeve & Coaster Set',
+          yarn: 'Lily Sugar’n Cream (Rose Pink & Ecru)',
+          dueDate: getRelativeDate(8),
+          price: 46.00,
+          status: 'Pending',
+          notes: 'Customer requested heart-shaped pearl button.'
+        },
+        {
+          id: 'ord-104',
+          customer: 'Clara Oswald',
+          item: 'Ruffled Ballet Wrap Shrug',
+          yarn: 'Malabrigo Rios (Pearl Rose)',
+          dueDate: getRelativeDate(-2),
+          price: 95.00,
+          status: 'Shipped',
+          notes: 'Shipped with complimentary crochet bow bookmark.'
+        }
+      ],
+      inventory: [
+        {
+          id: 'inv-1',
+          category: 'Yarn',
+          brand: 'Paintbox Cotton Aran',
+          color: 'Champagne Lace Cream',
+          weight: 'Aran / Worsted (4)',
+          qty: 6,
+          swatch: '#FFF3E6'
+        },
+        {
+          id: 'inv-2',
+          category: 'Yarn',
+          brand: 'Malabrigo Rios',
+          color: 'Ballet Slipper Blush',
+          weight: 'Worsted (4)',
+          qty: 1.5,
+          swatch: '#F497B6'
+        },
+        {
+          id: 'inv-3',
+          category: 'Notion',
+          brand: 'Berisfords Double-Faced Satin',
+          color: 'Rosewater Pink Ribbon Spool',
+          weight: '15mm Satin Ribbon',
+          qty: 2,
+          swatch: '#E57A9B'
+        },
+        {
+          id: 'inv-4',
+          category: 'Hook',
+          brand: 'Tulip Etimo Rose',
+          color: 'Pastel Pink Cushion Grip Hook',
+          weight: '4.0mm (US G)',
+          qty: 1,
+          swatch: '#F8BBD0'
+        },
+        {
+          id: 'inv-5',
+          category: 'Notion',
+          brand: 'Atelier Pearl & Lace',
+          color: 'Heart Pearl Buttons (12-Pack)',
+          weight: '14mm Iridescent Pearl',
+          qty: 2,
+          swatch: '#FDECEF'
+        }
+      ],
+      patterns: [
+        {
+          id: 'pat-1',
+          title: 'Coquette Ribbon & Lace Tote',
+          hook: '4.0mm Tulip Etimo Rose • Worsted Cotton (4)',
+          gauge: '16 hdc x 12 rows = 4 inches',
+          currentRow: 18,
+          targetRows: 34,
+          notes: 'Body Panel (Cream Cotton):\nR1: Ch 36, hdc in 2nd ch from hook and across (35)\nR2-R34: Ch 1, turn, hdc across.\n\nScallop Lace Top Edging:\n*[Skip 1 st, 5 dc in next st, skip 1 st, sl st]* around.\n\nFinishing:\nWeave 15mm blush satin ribbon through R30 eyelets & tie bows on each side.'
+        },
+        {
+          id: 'pat-2',
+          title: 'Dainty Bow Balaclava Hood',
+          hook: '5.0mm Clover Amour • Soft Merino (4)',
+          gauge: '14 dc = 4 inches',
+          currentRow: 12,
+          targetRows: 26,
+          notes: 'Ch 54 for cozy drape.\nR1-26: Ch 2, dc across in soft ribbing.\nAdd scalloped picot trim around face opening and attach 4 mini satin bows.'
+        }
+      ],
+      activePatternId: 'pat-1',
+      lookbook: [
+        {
+          id: 'img-seed-1',
+          title: 'Blush Satin Bow Crochet Tote',
+          prompt: 'A dreamy coquette aesthetic flatlay photograph of a handmade cream crochet tote bag woven with pastel blush pink satin ribbons and bows, resting on vintage white lace with pearls, soft sunlit studio photography',
+          imageUrl: null,
+          loading: true
+        },
+        {
+          id: 'img-seed-2',
+          title: 'Strawberry Milk Lace Cardigan',
+          prompt: 'A coquette pastel pink handmade chunky crochet cardigan with white scalloped lace collar, pearl buttons, and satin ribbon ties hanging on a vintage wooden hanger in a sunlit Parisian room, soft editorial photography',
+          imageUrl: null,
+          loading: true
+        },
+        {
+          id: 'img-seed-3',
+          title: 'Pastel Bunny & Yarn Flatlay',
+          prompt: 'An adorable handmade pastel crochet plush bunny wearing a pink silk bow, surrounded by cream and blush yarn skeins, rosebuds, and a pink crochet hook on a lace tablecloth, soft dreamy coquette product photography',
+          imageUrl: null,
+          loading: true
+        }
+      ]
+    };
+
+    let studioState = loadStudioState();
+    let currentOrderFilter = 'All';
+    let currentInvFilter = 'All';
+    let chatHistory = [];
+    let isChatOpen = false;
+
+    // Helper: Get YYYY-MM-DD relative to today
+    function getRelativeDate(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().split('T')[0];
+    }
+
+    // Load & Save from localStorage safely
+    function loadStudioState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        return {
+          orders: Array.isArray(parsed.orders) ? parsed.orders : DEFAULT_DATA.orders,
+          inventory: Array.isArray(parsed.inventory) ? parsed.inventory : DEFAULT_DATA.inventory,
+          patterns: Array.isArray(parsed.patterns) && parsed.patterns.length ? parsed.patterns : DEFAULT_DATA.patterns,
+          activePatternId: parsed.activePatternId || (parsed.patterns?.[0]?.id ?? 'pat-1'),
+          lookbook: Array.isArray(parsed.lookbook) && parsed.lookbook.length ? parsed.lookbook : DEFAULT_DATA.lookbook
+        };
+      } catch (err) {
+        console.error('Storage load error:', err);
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveStudioState() {
+      try {
+        // Save lightweight state; avoid bloating localStorage if base64 images exceed quota
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(studioState));
+      } catch (err) {
+        // Fallback: save without large base64 images if quota exceeded
+        try {
+          const compactState = {
+            ...studioState,
+            lookbook: studioState.lookbook.map(item => ({ ...item, imageUrl: null }))
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(compactState));
+        } catch (innerErr) {
+          console.error('Storage quota warning:', innerErr);
+        }
+      }
+      updateNavigationBadges();
+    }
+
+    // Non-blocking Toast Message Box
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-red-700' : 'bg-espresso-900';
+      toast.className = `${bgClass} text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-full shadow-lg border border-terracotta-500/40 flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>🎀</span><span>${escapeHTML(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ==================== GEMINI API HELPERS (Exponential Backoff) ====================
+    async function fetchWithBackoff(url, payload, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          return await response.json();
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise(resolve => setTimeout(resolve, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // Generate an AI Image via gemini-3.1-flash-lite-image
+    async function callGeminiImageAPI(promptText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{
+          parts: [{ text: promptText }]
+        }],
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE']
+        }
+      };
+
+      const result = await fetchWithBackoff(apiUrl, payload);
+      const base64Data = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+      if (!base64Data) {
+        throw new Error('No image returned from Gemini');
+      }
+      return `data:image/png;base64,${base64Data}`;
+    }
+
+    // Hydrate initial lookbook AI images smoothly on load
+    async function hydrateLookbookImages() {
+      for (const item of studioState.lookbook) {
+        if (!item.imageUrl) {
+          item.loading = true;
+          renderLookbook();
+          try {
+            const dataUrl = await callGeminiImageAPI(item.prompt);
+            item.imageUrl = dataUrl;
+          } catch (err) {
+            item.error = true;
+          } finally {
+            item.loading = false;
+            saveStudioState();
+            renderLookbook();
+          }
+        }
+      }
+    }
+
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-gradient-to-r', 'from-terracotta-500', 'to-terracotta-600', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-espresso-700', 'hover:bg-cream-200');
+        } else {
+          btn.classList.remove('bg-gradient-to-r', 'from-terracotta-500', 'to-terracotta-600', 'text-white', 'shadow-xs');
+          btn.classList.add('text-espresso-700', 'hover:bg-cream-200');
+        }
+      });
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'orders') renderOrders();
+      if (tabName === 'inventory') renderInventory();
+      if (tabName === 'pricing') calculatePrice();
+      if (tabName === 'patterns') renderPatterns();
+      if (tabName === 'moodboard') renderLookbook();
+    }
+
+    document.getElementById('nav-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-btn');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    function updateNavigationBadges() {
+      const activeCount = studioState.orders.filter(o => o.status === 'Pending' || o.status === 'In Progress').length;
+      document.getElementById('nav-order-badge').textContent = activeCount;
+
+      const lowStockCount = studioState.inventory.filter(item => Number(item.qty) <= 2).length;
+      const stockBadge = document.getElementById('nav-stock-badge');
+      if (lowStockCount > 0) {
+        stockBadge.textContent = `${lowStockCount} low`;
+        stockBadge.classList.remove('hidden');
+      } else {
+        stockBadge.classList.add('hidden');
+      }
+    }
+
+    // ==================== 1. DASHBOARD RENDERING ====================
+    function renderDashboard() {
+      const orders = studioState.orders;
+      const inventory = studioState.inventory;
+
+      const activeOrders = orders.filter(o => o.status === 'Pending' || o.status === 'In Progress');
+      const completedOrders = orders.filter(o => o.status === 'Ready' || o.status === 'Shipped');
+      const totalRevenue = orders.reduce((sum, o) => sum + (parseFloat(o.price) || 0), 0);
+
+      const yarnItems = inventory.filter(i => i.category === 'Yarn');
+      const totalSkeins = yarnItems.reduce((sum, i) => sum + (parseFloat(i.qty) || 0), 0);
+      const lowStockItems = inventory.filter(i => Number(i.qty) <= 2);
+
+      document.getElementById('stat-active-orders').textContent = activeOrders.length;
+      document.getElementById('stat-revenue').textContent = `$${totalRevenue.toFixed(2)}`;
+      document.getElementById('stat-total-skeins').textContent = totalSkeins;
+      document.getElementById('stat-low-stock-sub').textContent = `${lowStockItems.length} stash item${lowStockItems.length === 1 ? '' : 's'} running low`;
+      document.getElementById('stat-completed-orders').textContent = completedOrders.length;
+
+      // Render Lookbook Strip on Dashboard
+      renderDashboardGalleryStrip();
+
+      // Render Upcoming Commissions
+      const upcomingEl = document.getElementById('dashboard-upcoming-list');
+      const sortedUpcoming = [...activeOrders].sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate)).slice(0, 4);
+
+      if (sortedUpcoming.length === 0) {
+        upcomingEl.innerHTML = `
+          <div class="p-6 text-center rounded-2xl bg-cream-100 stitch-border text-sm text-espresso-700 font-medium">
+            All caught up! No pending or in-progress commissions right now. 🎀
+          </div>`;
+      } else {
+        upcomingEl.innerHTML = sortedUpcoming.map(order => `
+          <div class="p-4 rounded-2xl bg-cream-100/70 border border-cream-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-espresso-900 text-sm">${escapeHTML(order.item)}</span>
+                ${getStatusBadgeHTML(order.status)}
+              </div>
+              <p class="text-xs text-espresso-700 mt-1 font-medium">
+                For <strong>${escapeHTML(order.customer)}</strong> • ${escapeHTML(order.yarn)}
+              </p>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">
+              <span class="text-sm font-bold text-espresso-900">$${Number(order.price).toFixed(2)}</span>
+              <span class="text-xs font-bold text-terracotta-600 flex items-center gap-1">
+                <i data-lucide="calendar" class="w-3 h-3"></i> Due ${formatDateNice(order.dueDate)}
+              </span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Low Stock Alerts
+      const lowStockEl = document.getElementById('dashboard-lowstock-list');
+      if (lowStockItems.length === 0) {
+        lowStockEl.innerHTML = `
+          <div class="p-6 text-center rounded-2xl bg-sage-50 stitch-border text-sm text-sage-700 font-medium">
+            Your yarn &amp; ribbon stash is well-stocked!
+          </div>`;
+      } else {
+        lowStockEl.innerHTML = lowStockItems.slice(0, 4).map(item => `
+          <div class="p-3.5 rounded-2xl bg-terracotta-50/70 border border-cream-300 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-terracotta-500/30 shadow-2xs" style="background-color: ${item.swatch || '#E57A9B'}"></span>
+              <div class="truncate">
+                <p class="text-sm font-bold text-espresso-900 truncate">${escapeHTML(item.color)}</p>
+                <p class="text-xs text-espresso-700 truncate">${escapeHTML(item.brand)} • ${escapeHTML(item.weight)}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-cream-300 text-terracotta-700 text-xs font-bold shrink-0">
+              ${item.qty} left
+            </span>
+          </div>
+        `).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderDashboardGalleryStrip() {
+      const strip = document.getElementById('dashboard-gallery-strip');
+      if (!strip) return;
+      const topThree = studioState.lookbook.slice(0, 3);
+      strip.innerHTML = topThree.map(item => `
+        <div onclick="switchTab('moodboard')" class="group rounded-2xl overflow-hidden border border-cream-300 bg-cream-100 cursor-pointer relative aspect-[4/3] flex items-center justify-center">
+          ${item.imageUrl
+            ? `<img src="${item.imageUrl}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+            : `<div class="flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-7 h-7 border-3 border-terracotta-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+                <span class="text-xs font-bold text-espresso-700">Creating AI photo...</span>
+              </div>`
+          }
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso-900/80 via-espresso-900/40 to-transparent p-3">
+            <p class="text-white text-xs font-bold truncate">🎀 ${escapeHTML(item.title)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 2. ORDERS TRACKER ====================
+    document.getElementById('order-status-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.order-filter-btn');
+      if (!btn) return;
+      currentOrderFilter = btn.dataset.status;
+      document.querySelectorAll('.order-filter-btn').forEach(b => {
+        if (b === btn) {
+          b.classList.add('active', 'bg-espresso-900', 'text-white');
+          b.classList.remove('bg-cream-100', 'text-espresso-700');
+        } else {
+          b.classList.remove('active', 'bg-espresso-900', 'text-white');
+          b.classList.add('bg-cream-100', 'text-espresso-700');
+        }
+      });
+      renderOrders();
+    });
+
+    function initFilterButtonStyles() {
+      document.querySelectorAll('.order-filter-btn').forEach(b => {
+        if (b.dataset.status === currentOrderFilter) {
+          b.classList.add('bg-espresso-900', 'text-white');
+        } else {
+          b.classList.add('bg-cream-100', 'text-espresso-700');
+        }
+      });
+      document.querySelectorAll('.inv-filter-btn').forEach(b => {
+        if (b.dataset.type === currentInvFilter) {
+          b.classList.add('bg-sage-600', 'text-white');
+        } else {
+          b.classList.add('bg-cream-100', 'text-espresso-700');
+        }
+      });
+    }
+
+    function renderOrders() {
+      const query = (document.getElementById('order-search-input')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('orders-grid');
+
+      const filtered = studioState.orders.filter(o => {
+        const matchesStatus = currentOrderFilter === 'All' || o.status === currentOrderFilter;
+        const matchesQuery = !query ||
+          o.customer.toLowerCase().includes(query) ||
+          o.item.toLowerCase().includes(query) ||
+          o.yarn.toLowerCase().includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full lace-card stitch-border rounded-3xl p-10 text-center">
+            <p class="font-serif italic text-lg font-bold text-espresso-900">No custom orders match this filter 🎀</p>
+            <p class="text-sm text-espresso-700 mt-1">Try switching status tabs or add a new commission.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(order => `
+        <div class="lace-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              ${getStatusBadgeHTML(order.status)}
+              <span class="font-serif text-xl font-bold text-espresso-900">$${Number(order.price).toFixed(2)}</span>
+            </div>
+
+            <h3 class="font-serif italic text-lg font-bold text-espresso-900 mt-3 leading-snug">${escapeHTML(order.item)}</h3>
+            <p class="text-xs font-bold text-terracotta-600 mt-1 flex items-center gap-1.5">
+              <i data-lucide="heart" class="w-3.5 h-3.5"></i> ${escapeHTML(order.customer)}
+            </p>
+
+            <div class="mt-3 p-3 rounded-2xl bg-cream-100/80 border border-cream-300 space-y-1.5 text-xs text-espresso-800 font-medium">
+              <p class="flex items-start gap-1.5">
+                <i data-lucide="palette" class="w-3.5 h-3.5 text-sage-600 shrink-0 mt-0.5"></i>
+                <span>${escapeHTML(order.yarn)}</span>
+              </p>
+              <p class="flex items-center gap-1.5">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-terracotta-500 shrink-0"></i>
+                <span>Due: <strong>${formatDateNice(order.dueDate)}</strong></span>
+              </p>
+            </div>
+
+            ${order.notes ? `<p class="text-xs text-espresso-700 italic mt-2.5">“${escapeHTML(order.notes)}”</p>` : ''}
+          </div>
+
+          <div class="pt-3 border-t border-cream-300 flex items-center justify-between gap-2">
+            <select onchange="quickUpdateOrderStatus('${order.id}', this.value)" aria-label="Change order status" class="text-xs font-bold bg-cream-100 border border-cream-300 rounded-full px-3 py-1.5 text-espresso-900 cursor-pointer focus:outline-none">
+              <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="In Progress" ${order.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+              <option value="Ready" ${order.status === 'Ready' ? 'selected' : ''}>Ready</option>
+              <option value="Shipped" ${order.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+            </select>
+
+            <div class="flex items-center gap-1">
+              <button onclick="openOrderModal('${order.id}')" title="Edit order" class="p-2 rounded-full hover:bg-cream-100 text-espresso-700 transition cursor-pointer">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteOrder('${order.id}')" title="Delete order" class="p-2 rounded-full hover:bg-red-50 text-red-600 transition cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function getStatusBadgeHTML(status) {
+      const styles = {
+        'Pending': 'bg-amber-100 text-amber-900 border border-amber-200',
+        'In Progress': 'bg-terracotta-100 text-terracotta-700 border border-terracotta-500/30',
+        'Ready': 'bg-sage-100 text-sage-700 border border-sage-500/30',
+        'Shipped': 'bg-cream-200 text-espresso-800 border border-cream-300'
+      };
+      const cls = styles[status] || 'bg-cream-100 text-espresso-800';
+      return `<span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide ${cls}">${status}</span>`;
+    }
+
+    function openOrderModal(orderId = null, prefill = null) {
+      const modal = document.getElementById('order-modal');
+      const title = document.getElementById('order-modal-title');
+      document.getElementById('order-form').reset();
+
+      if (orderId) {
+        const existing = studioState.orders.find(o => o.id === orderId);
+        if (!existing) return;
+        title.textContent = 'Edit Custom Order 🎀';
+        document.getElementById('order-id').value = existing.id;
+        document.getElementById('order-customer').value = existing.customer;
+        document.getElementById('order-item').value = existing.item;
+        document.getElementById('order-yarn').value = existing.yarn;
+        document.getElementById('order-due').value = existing.dueDate;
+        document.getElementById('order-price').value = existing.price;
+        document.getElementById('order-status').value = existing.status;
+        document.getElementById('order-notes').value = existing.notes || '';
+      } else {
+        title.textContent = 'New Custom Order 🎀';
+        document.getElementById('order-id').value = '';
+        document.getElementById('order-due').value = getRelativeDate(7);
+        if (prefill) {
+          document.getElementById('order-item').value = prefill.item || '';
+          document.getElementById('order-price').value = prefill.price || '';
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('order-id').value;
+      const orderObj = {
+        id: id || 'ord-' + Date.now(),
+        customer: document.getElementById('order-customer').value.trim(),
+        item: document.getElementById('order-item').value.trim(),
+        yarn: document.getElementById('order-yarn').value.trim(),
+        dueDate: document.getElementById('order-due').value,
+        price: parseFloat(document.getElementById('order-price').value) || 0,
+        status: document.getElementById('order-status').value,
+        notes: document.getElementById('order-notes').value.trim()
+      };
+
+      if (id) {
+        const idx = studioState.orders.findIndex(o => o.id === id);
+        if (idx !== -1) studioState.orders[idx] = orderObj;
+        showToast('Custom order updated!');
+      } else {
+        studioState.orders.unshift(orderObj);
+        showToast('New custom order added!');
+      }
+
+      saveStudioState();
+      closeOrderModal();
+      renderOrders();
+      renderDashboard();
+    }
+
+    function quickUpdateOrderStatus(orderId, newStatus) {
+      const order = studioState.orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = newStatus;
+        saveStudioState();
+        renderOrders();
+        renderDashboard();
+        showToast(`Marked "${order.item}" as ${newStatus}`);
+      }
+    }
+
+    function deleteOrder(orderId) {
+      studioState.orders = studioState.orders.filter(o => o.id !== orderId);
+      saveStudioState();
+      renderOrders();
+      renderDashboard();
+      showToast('Order removed from tracker');
+    }
+
+    // ==================== 3. YARN & SUPPLY INVENTORY ====================
+    document.getElementById('inventory-type-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.inv-filter-btn');
+      if (!btn) return;
+      currentInvFilter = btn.dataset.type;
+      document.querySelectorAll('.inv-filter-btn').forEach(b => {
+        if (b === btn) {
+          b.classList.add('active', 'bg-sage-600', 'text-white');
+          b.classList.remove('bg-cream-100', 'text-espresso-700');
+        } else {
+          b.classList.remove('active', 'bg-sage-600', 'text-white');
+          b.classList.add('bg-cream-100', 'text-espresso-700');
+        }
+      });
+      renderInventory();
+    });
+
+    function renderInventory() {
+      const query = (document.getElementById('inv-search-input')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('inventory-grid');
+
+      const filtered = studioState.inventory.filter(item => {
+        const matchesCat =
+          currentInvFilter === 'All' ||
+          (currentInvFilter === 'LowStock' && Number(item.qty) <= 2) ||
+          item.category === currentInvFilter;
+        const matchesQuery = !query ||
+          item.brand.toLowerCase().includes(query) ||
+          item.color.toLowerCase().includes(query) ||
+          item.weight.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full lace-card stitch-border rounded-3xl p-10 text-center">
+            <p class="font-serif italic text-lg font-bold text-espresso-900">No stash items found 🧶</p>
+            <p class="text-sm text-espresso-700 mt-1">Add new yarn skeins, ribbons, or hooks to keep inventory organized.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isLow = Number(item.qty) <= 2;
+        const unitLabel = item.category === 'Yarn' ? 'skeins' : 'units';
+        return `
+          <div class="lace-card rounded-3xl border ${isLow ? 'border-terracotta-500' : 'border-cream-300'} p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cream-200 text-espresso-900">
+                  ${escapeHTML(item.category)}
+                </span>
+                ${isLow ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-terracotta-100 text-terracotta-700 flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3 h-3"></i> Low Stock</span>` : ''}
+              </div>
+
+              <div class="flex items-center gap-3 mt-3">
+                <div class="w-10 h-10 rounded-full shrink-0 border-2 border-white shadow-sm" style="background-color: ${item.swatch || '#E57A9B'}"></div>
+                <div class="min-w-0">
+                  <h3 class="font-serif italic text-lg font-bold text-espresso-900 truncate">${escapeHTML(item.color)}</h3>
+                  <p class="text-xs text-espresso-700 font-medium truncate">${escapeHTML(item.brand)}</p>
+                </div>
+              </div>
+
+              <p class="mt-3 text-xs font-medium text-espresso-800 bg-cream-100/80 px-3 py-2 rounded-2xl border border-cream-300">
+                Weight / Spec: <strong>${escapeHTML(item.weight)}</strong>
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-cream-300 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button onclick="adjustInventoryQty('${item.id}', -0.5)" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 border border-cream-300 text-espresso-900 flex items-center justify-center font-bold cursor-pointer">-</button>
+                <span class="text-sm font-bold text-espresso-900 min-w-[4.5rem] text-center">${item.qty} ${unitLabel}</span>
+                <button onclick="adjustInventoryQty('${item.id}', 0.5)" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 border border-cream-300 text-espresso-900 flex items-center justify-center font-bold cursor-pointer">+</button>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button onclick="openInventoryModal('${item.id}')" title="Edit item" class="p-2 rounded-full hover:bg-cream-100 text-espresso-700 cursor-pointer">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button onclick="deleteInventoryItem('${item.id}')" title="Delete item" class="p-2 rounded-full hover:bg-red-50 text-red-600 cursor-pointer">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openInventoryModal(invId = null) {
+      const modal = document.getElementById('inventory-modal');
+      const title = document.getElementById('inv-modal-title');
+      document.getElementById('inventory-form').reset();
+
+      if (invId) {
+        const existing = studioState.inventory.find(i => i.id === invId);
+        if (!existing) return;
+        title.textContent = 'Edit Supply Item 🎀';
+        document.getElementById('inv-id').value = existing.id;
+        document.getElementById('inv-category').value = existing.category;
+        document.getElementById('inv-brand').value = existing.brand;
+        document.getElementById('inv-color').value = existing.color;
+        document.getElementById('inv-weight').value = existing.weight;
+        document.getElementById('inv-qty').value = existing.qty;
+        document.getElementById('inv-swatch').value = existing.swatch || '#E57A9B';
+      } else {
+        title.textContent = 'Add to Yarn & Ribbon Stash 🎀';
+        document.getElementById('inv-id').value = '';
+        document.getElementById('inv-swatch').value = '#F48FB1';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInventoryModal() {
+      const modal = document.getElementById('inventory-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleInventorySubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('inv-id').value;
+      const itemObj = {
+        id: id || 'inv-' + Date.now(),
+        category: document.getElementById('inv-category').value,
+        brand: document.getElementById('inv-brand').value.trim(),
+        color: document.getElementById('inv-color').value.trim(),
+        weight: document.getElementById('inv-weight').value.trim(),
+        qty: Math.max(0, parseFloat(document.getElementById('inv-qty').value) || 0),
+        swatch: document.getElementById('inv-swatch').value
+      };
+
+      if (id) {
+        const idx = studioState.inventory.findIndex(i => i.id === id);
+        if (idx !== -1) studioState.inventory[idx] = itemObj;
+        showToast('Stash item updated!');
+      } else {
+        studioState.inventory.unshift(itemObj);
+        showToast('Added to your stash!');
+      }
+
+      saveStudioState();
+      closeInventoryModal();
+      renderInventory();
+      renderDashboard();
+    }
+
+    function adjustInventoryQty(id, delta) {
+      const item = studioState.inventory.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, Math.round((Number(item.qty) + delta) * 10) / 10);
+      saveStudioState();
+      renderInventory();
+      renderDashboard();
+    }
+
+    function deleteInventoryItem(id) {
+      studioState.inventory = studioState.inventory.filter(i => i.id !== id);
+      saveStudioState();
+      renderInventory();
+      renderDashboard();
+      showToast('Item removed from stash');
+    }
+
+    // ==================== 4. PRICING CALCULATOR ====================
+    function calculatePrice() {
+      const yarnCost = Math.max(0, parseFloat(document.getElementById('calc-yarn-cost').value) || 0);
+      const notionsCost = Math.max(0, parseFloat(document.getElementById('calc-notions-cost').value) || 0);
+      const hours = Math.max(0, parseFloat(document.getElementById('calc-hours').value) || 0);
+      const hourlyRate = Math.max(0, parseFloat(document.getElementById('calc-hourly-rate').value) || 0);
+      const marginPct = Math.max(0, parseFloat(document.getElementById('calc-margin').value) || 0);
+
+      document.getElementById('calc-margin-display').textContent = `${marginPct}%`;
+
+      const totalMaterials = yarnCost + notionsCost;
+      const totalLabor = hours * hourlyRate;
+      const subtotal = totalMaterials + totalLabor;
+      const profitAmount = subtotal * (marginPct / 100);
+      const finalPrice = subtotal + profitAmount;
+      const roundedPrice = Math.ceil(finalPrice);
+
+      document.getElementById('res-materials').textContent = `$${totalMaterials.toFixed(2)}`;
+      document.getElementById('res-labor').textContent = `$${totalLabor.toFixed(2)}`;
+      document.getElementById('res-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('res-profit').textContent = `+$${profitAmount.toFixed(2)}`;
+      document.getElementById('res-final-price').textContent = `$${finalPrice.toFixed(2)}`;
+      document.getElementById('res-rounded-price').textContent = `$${roundedPrice.toFixed(2)}`;
+
+      if (finalPrice > 0) {
+        const matPct = (totalMaterials / finalPrice) * 100;
+        const labPct = (totalLabor / finalPrice) * 100;
+        const profPct = (profitAmount / finalPrice) * 100;
+        document.getElementById('bar-materials').style.width = `${matPct}%`;
+        document.getElementById('bar-labor').style.width = `${labPct}%`;
+        document.getElementById('bar-profit').style.width = `${profPct}%`;
+      } else {
+        document.getElementById('bar-materials').style.width = '33%';
+        document.getElementById('bar-labor').style.width = '34%';
+        document.getElementById('bar-profit').style.width = '33%';
+      }
+
+      return {
+        name: document.getElementById('calc-project-name').value.trim() || 'Custom Crochet Piece',
+        finalPrice: roundedPrice
+      };
+    }
+
+    function copyQuoteToClipboard() {
+      const quote = calculatePrice();
+      const text = `🎀 Custom Crochet Quote — ${quote.name}: $${quote.finalPrice.toFixed(2)} (includes materials, satin ribbon finishing & handmade artisan labor).`;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Customer quote copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy quote', 'error');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function createOrderFromQuote() {
+      const quote = calculatePrice();
+      switchTab('orders');
+      openOrderModal(null, { item: quote.name, price: quote.finalPrice.toFixed(2) });
+    }
+
+    // ==================== 5. PATTERNS & ROW COUNTER ====================
+    function renderPatterns() {
+      const listEl = document.getElementById('pattern-list-container');
+      if (!studioState.patterns.length) {
+        createNewPatternNote();
+        return;
+      }
+
+      if (!studioState.patterns.some(p => p.id === studioState.activePatternId)) {
+        studioState.activePatternId = studioState.patterns[0].id;
+      }
+
+      renderPatternSidebarOnly();
+
+      const activePat = studioState.patterns.find(p => p.id === studioState.activePatternId);
+      if (activePat) {
+        document.getElementById('pat-title').value = activePat.title || '';
+        document.getElementById('pat-target-rows').value = activePat.targetRows || 0;
+        document.getElementById('pat-hook').value = activePat.hook || '';
+        document.getElementById('pat-gauge').value = activePat.gauge || '';
+        document.getElementById('pat-notes').value = activePat.notes || '';
+        updateCounterDisplay(activePat);
+      }
+    }
+
+    function renderPatternSidebarOnly() {
+      const listEl = document.getElementById('pattern-list-container');
+      listEl.innerHTML = studioState.patterns.map(pat => {
+        const isActive = pat.id === studioState.activePatternId;
+        return `
+          <button onclick="selectPattern('${pat.id}')" class="w-full text-left p-4 rounded-3xl border transition cursor-pointer ${
+            isActive
+              ? 'bg-cream-200 border-terracotta-500 shadow-xs'
+              : 'bg-white border-cream-300 hover:bg-cream-100'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-serif italic font-bold text-espresso-900 truncate">${escapeHTML(pat.title || 'Untitled Pattern')}</h4>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isActive ? 'bg-terracotta-500 text-white' : 'bg-cream-100 text-espresso-700 border border-cream-300'}">
+                Row ${pat.currentRow || 0}
+              </span>
+            </div>
+            <p class="text-xs text-espresso-700 font-medium truncate mt-1">${escapeHTML(pat.hook || 'No hook specified')}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPattern(patId) {
+      studioState.activePatternId = patId;
+      saveStudioState();
+      renderPatterns();
+    }
+
+    function createNewPatternNote() {
+      const newPat = {
+        id: 'pat-' + Date.now(),
+        title: 'New Coquette Pattern',
+        hook: '4.0mm Tulip Etimo Rose • Worsted (4)',
+        gauge: '',
+        currentRow: 0,
+        targetRows: 24,
+        notes: 'R1: '
+      };
+      studioState.patterns.unshift(newPat);
+      studioState.activePatternId = newPat.id;
+      saveStudioState();
+      renderPatterns();
+      showToast('Created new pattern sheet');
+    }
+
+    function saveActivePatternEdits() {
+      const pat = studioState.patterns.find(p => p.id === studioState.activePatternId);
+      if (!pat) return;
+      pat.title = document.getElementById('pat-title').value;
+      pat.targetRows = Math.max(0, parseInt(document.getElementById('pat-target-rows').value, 10) || 0);
+      pat.hook = document.getElementById('pat-hook').value;
+      pat.gauge = document.getElementById('pat-gauge').value;
+      pat.notes = document.getElementById('pat-notes').value;
+      saveStudioState();
+      updateCounterDisplay(pat);
+      renderPatternSidebarOnly();
+    }
+
+    function adjustRowCount(delta) {
+      const pat = studioState.patterns.find(p => p.id === studioState.activePatternId);
+      if (!pat) return;
+      pat.currentRow = Math.max(0, (pat.currentRow || 0) + delta);
+      saveStudioState();
+      updateCounterDisplay(pat);
+      renderPatternSidebarOnly();
+      if (pat.targetRows > 0 && pat.currentRow === pat.targetRows && delta > 0) {
+        showToast('🎀 Target row count reached!');
+      }
+    }
+
+    function resetRowCount() {
+      const pat = studioState.patterns.find(p => p.id === studioState.activePatternId);
+      if (!pat) return;
+      pat.currentRow = 0;
+      saveStudioState();
+      updateCounterDisplay(pat);
+      renderPatternSidebarOnly();
+      showToast('Row counter reset to 0');
+    }
+
+    function updateCounterDisplay(pat) {
+      const cur = pat.currentRow || 0;
+      const target = pat.targetRows || 0;
+      document.getElementById('counter-current').textContent = cur;
+      document.getElementById('counter-target-display').textContent = target;
+
+      const pct = target > 0 ? Math.min(100, Math.round((cur / target) * 100)) : 0;
+      document.getElementById('counter-progress-bar').style.width = `${pct}%`;
+    }
+
+    function insertStitchSnippet(snippet) {
+      const textarea = document.getElementById('pat-notes');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const val = textarea.value;
+      textarea.value = val.substring(0, start) + snippet + val.substring(end);
+      textarea.focus();
+      textarea.selectionStart = textarea.selectionEnd = start + snippet.length;
+      saveActivePatternEdits();
+    }
+
+    function deleteActivePattern() {
+      if (studioState.patterns.length <= 1) {
+        showToast('Keep at least one pattern sheet in your atelier!', 'error');
+        return;
+      }
+      studioState.patterns = studioState.patterns.filter(p => p.id !== studioState.activePatternId);
+      studioState.activePatternId = studioState.patterns[0].id;
+      saveStudioState();
+      renderPatterns();
+      showToast('Pattern sheet deleted');
+    }
+
+    // ==================== 6. AI COQUETTE LOOKBOOK STUDIO ====================
+    function usePresetImagePrompt(promptText) {
+      const input = document.getElementById('ai-image-prompt');
+      input.value = promptText;
+      input.focus();
+    }
+
+    async function generateCustomCoquetteImage() {
+      const input = document.getElementById('ai-image-prompt');
+      const rawPrompt = input.value.trim();
+      if (!rawPrompt) {
+        showToast('Please describe the crochet piece you want to visualize!', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('generate-ai-img-btn');
+      const loader = document.getElementById('ai-image-loading');
+      btn.disabled = true;
+      loader.classList.remove('hidden');
+
+      const styledPrompt = `${rawPrompt}, coquette aesthetic crochet product photography, soft pastel pink and cream palette, delicate satin ribbons and lace accents, warm natural studio lighting`;
+
+      try {
+        const dataUrl = await callGeminiImageAPI(styledPrompt);
+        const newEntry = {
+          id: 'img-' + Date.now(),
+          title: rawPrompt.length > 42 ? rawPrompt.slice(0, 42) + '...' : rawPrompt,
+          prompt: styledPrompt,
+          imageUrl: dataUrl,
+          loading: false
+        };
+        studioState.lookbook.unshift(newEntry);
+        saveStudioState();
+        renderLookbook();
+        renderDashboardGalleryStrip();
+        input.value = '';
+        showToast('New AI coquette photo added to your lookbook!');
+      } catch (err) {
+        console.error('Image generation failed:', err);
+        showToast('Could not generate image right now. Please try again.', 'error');
+      } finally {
+        btn.disabled = false;
+        loader.classList.add('hidden');
+      }
+    }
+
+    function renderLookbook() {
+      const grid = document.getElementById('lookbook-gallery-grid');
+      if (!grid) return;
+
+      grid.innerHTML = studioState.lookbook.map(item => `
+        <div class="lace-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div class="aspect-square bg-cream-100 relative flex items-center justify-center overflow-hidden border-b border-cream-300">
+            ${item.imageUrl
+              ? `<img src="${item.imageUrl}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />`
+              : item.loading
+                ? `<div class="flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-9 h-9 border-4 border-terracotta-500 border-t-transparent rounded-full animate-spin mb-3"></div>
+                    <p class="font-serif italic font-bold text-espresso-900 text-sm">Generating AI Studio Photo...</p>
+                  </div>`
+                : `<div class="flex flex-col items-center justify-center p-6 text-center gap-2">
+                    <span class="text-2xl">🎀</span>
+                    <p class="text-xs font-bold text-espresso-700">Preview unavailable</p>
+                    <button onclick="retrySingleLookbookImage('${item.id}')" class="text-xs font-bold px-3 py-1.5 rounded-full bg-terracotta-500 text-white cursor-pointer">Retry</button>
+                  </div>`
+            }
+          </div>
+          <div class="p-4 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="font-serif italic text-base font-bold text-espresso-900 truncate">${escapeHTML(item.title)}</h3>
+              <p class="text-[11px] text-espresso-700 font-medium truncate">AI Coquette Studio Lookbook</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="turnLookbookIntoOrder('${escapeHTML(item.title).replace(/'/g, "\\'")}')" title="Create custom order from this design" class="px-3 py-1.5 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-900 text-xs font-bold transition cursor-pointer">
+                + Order
+              </button>
+              <button onclick="deleteLookbookItem('${item.id}')" title="Remove photo" class="p-2 rounded-full hover:bg-red-50 text-red-600 transition cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    async function retrySingleLookbookImage(id) {
+      const item = studioState.lookbook.find(i => i.id === id);
+      if (!item) return;
+      item.loading = true;
+      item.error = false;
+      renderLookbook();
+      try {
+        item.imageUrl = await callGeminiImageAPI(item.prompt);
+      } catch (err) {
+        item.error = true;
+      } finally {
+        item.loading = false;
+        saveStudioState();
+        renderLookbook();
+        renderDashboardGalleryStrip();
+      }
+    }
+
+    function turnLookbookIntoOrder(title) {
+      switchTab('orders');
+      openOrderModal(null, { item: title, price: '75.00' });
+    }
+
+    function deleteLookbookItem(id) {
+      studioState.lookbook = studioState.lookbook.filter(i => i.id !== id);
+      saveStudioState();
+      renderLookbook();
+      renderDashboardGalleryStrip();
+      showToast('Removed photo from lookbook');
+    }
+
+    // ==================== 7. FLOATING AI CROCHET ASSISTANT CHATBOT ====================
+    function toggleChatDrawer() {
+      const drawer = document.getElementById('ai-chat-drawer');
+      isChatOpen = !isChatOpen;
+      if (isChatOpen) {
+        drawer.classList.remove('translate-x-full');
+        document.getElementById('chat-input-field').focus();
+      } else {
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function sendQuickChat(promptText) {
+      document.getElementById('chat-input-field').value = promptText;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('chat-input-field');
+      const sendBtn = document.getElementById('chat-send-btn');
+      const userMessage = inputEl.value.trim();
+      if (!userMessage) return;
+
+      appendChatBubble('user', userMessage);
+      inputEl.value = '';
+      sendBtn.disabled = true;
+
+      const typingId = appendTypingIndicator();
+
+      // Build studio context so the chatbot knows about the user's current orders and stash
+      const activeOrdersSummary = studioState.orders
+        .filter(o => o.status !== 'Shipped')
+        .map(o => `${o.item} for ${o.customer} ($${o.price}, ${o.status})`)
+        .join('; ') || 'No active orders';
+
+      const systemInstruction = `You are "Ribbon", a warm, encouraging, coquette-aesthetic AI crochet business assistant for "Stitch & Skein Atelier".
+You help handmade crochet business owners with:
+- Writing dreamy, high-converting Instagram/TikTok captions and Etsy product descriptions with soft coquette flair.
+- Converting crochet stitch abbreviations (US vs UK), calculating stitch multiples, and troubleshooting gauge or lace/ribbon finishing.
+- Pricing handmade crochet items fairly and brainstorming cute product ideas.
+Current user studio context: Active orders: [${activeOrdersSummary}]. Total stash items: ${studioState.inventory.length}.
+Keep answers concise, well-formatted with bullet points where helpful, and friendly.`;
+
+      chatHistory.push({ role: 'user', parts: [{ text: userMessage }] });
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: chatHistory,
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
+        }
+      };
+
+      try {
+        const result = await fetchWithBackoff(apiUrl, payload);
+        removeTypingIndicator(typingId);
+        const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text ||
+          "I'm here to help with your crochet studio! Could you rephrase that question?";
+        chatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+        appendChatBubble('model', replyText);
+      } catch (err) {
+        removeTypingIndicator(typingId);
+        appendChatBubble('model', "Oh dear, my yarn got tangled connecting to the studio server! Please try sending your message again in a moment. 🎀");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    function appendChatBubble(role, text) {
+      const container = document.getElementById('chat-messages-container');
+      const wrapper = document.createElement('div');
+
+      if (role === 'user') {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `
+          <div class="bg-gradient-to-r from-terracotta-500 to-terracotta-600 text-white rounded-2xl rounded-tr-xs px-4 py-2.5 text-sm font-medium max-w-[82%] shadow-2xs leading-relaxed">
+            ${escapeHTML(text)}
+          </div>
+        `;
+      } else {
+        wrapper.className = 'flex items-start gap-2.5';
+        wrapper.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-terracotta-100 text-terracotta-700 flex items-center justify-center shrink-0 text-sm font-bold border border-cream-300">
+            🎀
+          </div>
+          <div class="bg-white border border-cream-300 rounded-2xl rounded-tl-xs px-4 py-3 text-sm text-espresso-900 max-w-[85%] shadow-2xs leading-relaxed whitespace-pre-line">
+            ${formatBasicMarkdown(text)}
+          </div>
+        `;
+      }
+
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendTypingIndicator() {
+      const container = document.getElementById('chat-messages-container');
+      const id = 'typing-' + Date.now();
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = 'flex items-start gap-2.5';
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-terracotta-100 text-terracotta-700 flex items-center justify-center shrink-0 text-sm font-bold border border-cream-300">
+          🎀
+        </div>
+        <div class="bg-white border border-cream-300 rounded-2xl rounded-tl-xs px-4 py-3 text-xs font-bold text-espresso-700 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-bounce"></span>
+          <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-bounce" style="animation-delay: 0.15s"></span>
+          <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-bounce" style="animation-delay: 0.3s"></span>
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      return id;
+    }
+
+    function removeTypingIndicator(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+
+    function formatBasicMarkdown(str) {
+      let safe = escapeHTML(str);
+      safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(/\*(.+?)\*/g, '<em>$1</em>');
+      return safe;
+    }
+
+    // ==================== UTILITIES ====================
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDateNice(dateStr) {
+      if (!dateStr) return 'No date';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      if (!y || !m || !d) return dateStr;
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function resetDemoData() {
+      studioState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveStudioState();
+      renderDashboard();
+      renderOrders();
+      renderInventory();
+      renderPatterns();
+      renderLookbook();
+      hydrateLookbookImages();
+      showToast('Coquette atelier sample data restored!');
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initFilterButtonStyles();
+      updateNavigationBadges();
+      switchTab('dashboard');
+      calculatePrice();
+      lucide.createIcons();
+      hydrateLookbookImages();
+    });
+  </script>
+</body>
+</html>
